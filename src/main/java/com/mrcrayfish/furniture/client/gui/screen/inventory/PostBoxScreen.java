@@ -9,6 +9,7 @@ import com.mrcrayfish.furniture.network.message.C2SMessageSendMail;
 import com.mrcrayfish.furniture.client.RenderUtil;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.components.Tooltip;
@@ -16,7 +17,6 @@ import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.input.CharacterEvent;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
@@ -92,29 +92,30 @@ public class PostBoxScreen extends AbstractContainerScreen<PostBoxMenu>
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks)
+    public void extractBackground(GuiGraphicsExtractor graphics)
     {
-        super.extractBackground(graphics, mouseX, mouseY, partialTicks);
+        super.extractBackground(graphics);
         int startX = (this.width - this.imageWidth) / 2;
         int startY = (this.height - this.imageHeight) / 2;
-        graphics.blit(RenderPipelines.GUI_TEXTURED, GUI_TEXTURE, startX, startY, 0, 0, this.imageWidth, this.imageHeight, 256, 256);
+        graphics.blit(GuiPipeline.TEXTURED, GUI_TEXTURE, startX, startY, 0, 0, this.imageWidth, this.imageHeight, 256, 256);
 
         if(this.menu.getMail().isEmpty())
         {
-            graphics.blit(RenderPipelines.GUI_TEXTURED, GUI_TEXTURE, startX + 149, startY + 33, 116, 202, 16, 16, 256, 256);
+            graphics.blit(GuiPipeline.TEXTURED, GUI_TEXTURE, startX + 149, startY + 33, 116, 202, 16, 16, 256, 256);
         }
 
-        this.searchField.extractRenderState(graphics, mouseX, mouseY, partialTicks);
+        this.searchField.extractRenderState(graphics);
     }
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor graphics, int mouseX, int mouseY)
+    protected void extractLabels(GuiGraphicsExtractor graphics)
     {
-        super.extractLabels(graphics, mouseX, mouseY);
+        final int mouseY = graphics.mouseY();
+        super.extractLabels(graphics);
 
         int scrollBarY = this.getScrollBarY(mouseY);
         int scrollBarUOffset = this.getMaxScroll() <= 0 ? SCROLL_BAR_WIDTH : 0;
-        graphics.blit(RenderPipelines.GUI_TEXTURED, GUI_TEXTURE, 128, 32 + scrollBarY, 116 + scrollBarUOffset, 187, SCROLL_BAR_WIDTH, SCROLL_BAR_HEIGHT, 256, 256);
+        graphics.blit(GuiPipeline.TEXTURED, GUI_TEXTURE, 128, 32 + scrollBarY, 116 + scrollBarUOffset, 187, SCROLL_BAR_WIDTH, SCROLL_BAR_HEIGHT, 256, 256);
 
         // The pose is already translated to the screen's top left, and the scissor box follows it
         RenderUtil.scissor(graphics, 8, 32, LIST_WIDTH, LIST_HEIGHT);
@@ -136,11 +137,11 @@ public class PostBoxScreen extends AbstractContainerScreen<PostBoxMenu>
                 MailBoxEntry entry = this.filteredMailBoxList.get(i);
                 boolean isSelected = entry == selected;
 
-                graphics.blit(RenderPipelines.GUI_TEXTURED, GUI_TEXTURE, 0, 0, 0, 211 - (isSelected ? ITEM_HEIGHT : 0), ITEM_WIDTH, ITEM_HEIGHT, 256, 256);
+                graphics.blit(GuiPipeline.TEXTURED, GUI_TEXTURE, 0, 0, 0, 211 - (isSelected ? ITEM_HEIGHT : 0), ITEM_WIDTH, ITEM_HEIGHT, 256, 256);
 
                 if(isSelected)
                 {
-                    graphics.blit(RenderPipelines.GUI_TEXTURED, GUI_TEXTURE, ITEM_WIDTH - 20, 5, 140, 187, 14, 12, 256, 256);
+                    graphics.blit(GuiPipeline.TEXTURED, GUI_TEXTURE, ITEM_WIDTH - 20, 5, 140, 187, 14, 12, 256, 256);
                     graphics.text(this.font, ChatFormatting.BOLD + entry.getName(), 3, 3, 0xFFFFFF55);
                     graphics.text(this.font, entry.getOwnerName(), 3, 13, 0xFFFFFFFF);
                 }
@@ -260,7 +261,7 @@ public class PostBoxScreen extends AbstractContainerScreen<PostBoxMenu>
             scrollOffset = (mouseY - pressedMouseY);
         }
         int scrollBarY = (int) ((LIST_HEIGHT - SCROLL_BAR_HEIGHT) * (scroll / (double) this.getMaxScroll()));
-        return Mth.clamp(scrollBarY + scrollOffset, 0, LIST_HEIGHT - SCROLL_BAR_HEIGHT);
+        return Math.clamp(scrollBarY + scrollOffset, 0, LIST_HEIGHT - SCROLL_BAR_HEIGHT);
     }
 
     private int getMaxScroll()

@@ -8,6 +8,7 @@ import com.mrcrayfish.furniture.inventory.container.CrateMenu;
 import com.mrcrayfish.furniture.util.BlockEntityUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.UUIDUtil;
 import net.minecraft.core.Vec3i;
@@ -172,7 +173,7 @@ public class CrateBlockEntity extends BasicLootBlockEntity
 
     // The client only needs the lock, not the items (menus sync those)
     @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider registries)
+    public CompoundTag getUpdateTag(HolderGetter.Provider registries)
     {
         return BlockEntityUtil.createUpdateTag(registries, this::writeData);
     }

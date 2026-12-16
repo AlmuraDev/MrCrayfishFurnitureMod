@@ -23,20 +23,20 @@ public class MailBoxMenu extends AbstractContainerMenu
 
         for(int x = 0; x < 9; x++)
         {
-            this.addSlot(new Slot(mailBoxBlockEntity, x, 8 + x * 18, 18));
+            this.addSlot(new Slot(mailBoxBlockEntity, x, 8 + x * 18, 18, Slot.Section.CONTAINER));
         }
 
         for(int y = 0; y < 3; y++)
         {
             for(int x = 0; x < 9; x++)
             {
-                this.addSlot(new Slot(playerInventory, x + y * 9 + 9, 8 + x * 18, 50 + y * 18));
+                this.addSlot(new Slot(playerInventory, x + y * 9 + 9, 8 + x * 18, 50 + y * 18, Slot.Section.INVENTORY));
             }
         }
 
         for(int x = 0; x < 9; x++)
         {
-            this.addSlot(new Slot(playerInventory, x, 8 + x * 18, 108));
+            this.addSlot(new Slot(playerInventory, x, 8 + x * 18, 108, Slot.Section.HOTBAR));
         }
     }
 

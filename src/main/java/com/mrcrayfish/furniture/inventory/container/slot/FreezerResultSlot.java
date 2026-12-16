@@ -18,7 +18,7 @@ public class FreezerResultSlot extends Slot
 
     public FreezerResultSlot(Player player, Container container, int index, int x, int y)
     {
-        super(container, index, x, y);
+        super(container, index, x, y, Section.RESULT);
         this.player = player;
     }
 

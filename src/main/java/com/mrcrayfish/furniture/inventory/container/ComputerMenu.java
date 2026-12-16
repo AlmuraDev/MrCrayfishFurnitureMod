@@ -37,7 +37,7 @@ public class ComputerMenu extends ApplianceMenu<ComputerBlockEntity>
     {
         super(ModContainers.COMPUTER.get(), windowId, playerInventory, blockEntity, new SimpleContainerData(1));
         this.level = playerInventory.player.level();
-        this.addSlot(new Slot(blockEntity, 0, 119, 40));
+        this.addSlot(new Slot(blockEntity, 0, 119, 40, Slot.Section.CONTAINER));
         this.addPlayerSlots(playerInventory, 95);
     }
 

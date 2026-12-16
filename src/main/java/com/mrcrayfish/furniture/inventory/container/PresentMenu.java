@@ -47,7 +47,7 @@ public class PresentMenu extends AbstractContainerMenu
 
         for(int i = 0; i < PresentBlockEntity.SIZE; i++)
         {
-            this.addSlot(new Slot(this.contents, i, 71 + (i % 2) * 18, 16 + (i / 2) * 18)
+            this.addSlot(new Slot(this.contents, i, 71 + (i % 2) * 18, 16 + (i / 2) * 18, Slot.Section.CONTAINER)
             {
                 @Override
                 public boolean mayPlace(ItemStack stack)
@@ -61,13 +61,13 @@ public class PresentMenu extends AbstractContainerMenu
         {
             for(int j = 0; j < 9; j++)
             {
-                this.addSlot(new Slot(playerInventory, j + i * 9 + 9, 8 + j * 18, 84 + i * 18));
+                this.addSlot(new Slot(playerInventory, j + i * 9 + 9, 8 + j * 18, 84 + i * 18, Slot.Section.INVENTORY));
             }
         }
         for(int i = 0; i < 9; i++)
         {
             boolean locked = i == this.presentSlot;
-            this.addSlot(new Slot(playerInventory, i, 8 + i * 18, 142)
+            this.addSlot(new Slot(playerInventory, i, 8 + i * 18, 142, Slot.Section.HOTBAR)
             {
                 @Override
                 public boolean mayPickup(Player player)

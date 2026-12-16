@@ -18,7 +18,14 @@ import com.mrcrayfish.furniture.client.gui.screen.inventory.MailBoxScreen;
 import com.mrcrayfish.furniture.client.gui.screen.inventory.PostBoxScreen;
 import com.mrcrayfish.furniture.core.ModContainers;
 import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
+import net.minecraft.client.core.registries.ClientRegistries;
+import net.minecraft.client.gui.screens.MenuScreens;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.gui.screens.inventory.MenuAccess;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.MenuType;
+import net.neoforged.neoforge.registries.RegisterEvent;
 import net.neoforged.neoforge.common.NeoForge;
 
 /**
@@ -32,19 +39,32 @@ public class ScreenSetup
         NeoForge.EVENT_BUS.register(new CreativeScreenEvents());
     }
 
-    private static void onRegisterMenuScreens(RegisterMenuScreensEvent event)
+    /**
+     * Menu screens are a client registry on 26.4, keyed by the menu type's id.
+     */
+    private static void onRegisterMenuScreens(RegisterEvent registerEvent)
     {
-        event.register(ModContainers.CRATE.get(), CrateScreen::new);
-        event.register(ModContainers.POST_BOX.get(), PostBoxScreen::new);
-        event.register(ModContainers.MAIL_BOX.get(), MailBoxScreen::new);
-        event.register(ModContainers.FREEZER.get(), FreezerScreen::new);
-        event.register(ModContainers.OVEN.get(), OvenScreen::new);
-        event.register(ModContainers.MICROWAVE.get(), MicrowaveScreen::new);
-        event.register(ModContainers.COMPUTER.get(), ComputerScreen::new);
-        event.register(ModContainers.PRINTER.get(), PrinterScreen::new);
-        event.register(ModContainers.PRESENT.get(), PresentScreen::new);
-        event.register(ModContainers.BIN.get(), BinScreen::new);
-        event.register(ModContainers.DISHWASHER.get(), (DishwasherMenu menu, Inventory inventory, Component title) -> new WasherScreen<>(menu, inventory, title, "dishwasher", WasherScreen.Layout.DISHWASHER));
-        event.register(ModContainers.WASHING_MACHINE.get(), (WashingMachineMenu menu, Inventory inventory, Component title) -> new WasherScreen<>(menu, inventory, title, "washing_machine", WasherScreen.Layout.WASHING_MACHINE));
+        registerEvent.register(ClientRegistries.MENU_SCREEN, ScreenSetup::registerScreens);
+    }
+
+    private static <M extends AbstractContainerMenu, U extends Screen & MenuAccess<M>> void register(RegisterEvent.RegisterHelper<MenuScreens.ScreenConstructor<?, ?>> helper, MenuType<M> type, MenuScreens.ScreenConstructor<M, U> constructor)
+    {
+        helper.register(BuiltInRegistries.MENU.getKey(type), constructor);
+    }
+
+    private static void registerScreens(RegisterEvent.RegisterHelper<MenuScreens.ScreenConstructor<?, ?>> event)
+    {
+        register(event, ModContainers.CRATE.get(), CrateScreen::new);
+        register(event, ModContainers.POST_BOX.get(), PostBoxScreen::new);
+        register(event, ModContainers.MAIL_BOX.get(), MailBoxScreen::new);
+        register(event, ModContainers.FREEZER.get(), FreezerScreen::new);
+        register(event, ModContainers.OVEN.get(), OvenScreen::new);
+        register(event, ModContainers.MICROWAVE.get(), MicrowaveScreen::new);
+        register(event, ModContainers.COMPUTER.get(), ComputerScreen::new);
+        register(event, ModContainers.PRINTER.get(), PrinterScreen::new);
+        register(event, ModContainers.PRESENT.get(), PresentScreen::new);
+        register(event, ModContainers.BIN.get(), BinScreen::new);
+        register(event, ModContainers.DISHWASHER.get(), (DishwasherMenu menu, Inventory inventory, Component title) -> new WasherScreen<>(menu, inventory, title, "dishwasher", WasherScreen.Layout.DISHWASHER));
+        register(event, ModContainers.WASHING_MACHINE.get(), (WashingMachineMenu menu, Inventory inventory, Component title) -> new WasherScreen<>(menu, inventory, title, "washing_machine", WasherScreen.Layout.WASHING_MACHINE));
     }
 }

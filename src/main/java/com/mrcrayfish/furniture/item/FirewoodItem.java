@@ -9,7 +9,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.level.block.state.BlockState;
 
 /**
@@ -39,7 +39,7 @@ public class FirewoodItem extends BlockItem
             if(!level.isClientSide())
             {
                 level.setBlock(pos, state.setValue(FirePitBlock.STAGE, stage + 1), Block.UPDATE_ALL);
-                level.playSound(null, pos, SoundType.WOOD.getPlaceSound(), SoundSource.BLOCKS, 1.0F, level.getRandom().nextFloat() * 0.4F + 0.8F);
+                SoundEvents.WOOD.placeSound().ifPresent(sound -> level.playSound(null, pos, sound.value(), SoundSource.BLOCKS, 1.0F, level.getRandom().nextFloat() * 0.4F + 0.8F));
                 context.getItemInHand().consume(1, context.getPlayer());
             }
             return InteractionResult.SUCCESS;

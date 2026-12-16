@@ -62,7 +62,7 @@ public class WasherScreen<T extends ApplianceMenu<? extends WasherBlockEntity>> 
 
     // There is no room for the name next to the button
     @Override
-    protected void extractLabels(GuiGraphicsExtractor graphics, int mouseX, int mouseY)
+    protected void extractLabels(GuiGraphicsExtractor graphics)
     {
         graphics.text(this.font, this.playerInventoryTitle, this.inventoryLabelX, this.inventoryLabelY, -12566464, false);
     }

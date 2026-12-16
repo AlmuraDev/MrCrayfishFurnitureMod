@@ -5,9 +5,9 @@ import com.mrcrayfish.furniture.client.gui.widget.button.IconButton;
 import com.mrcrayfish.furniture.inventory.container.CrateMenu;
 import com.mrcrayfish.furniture.network.message.C2SMessageLockCrate;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
@@ -60,15 +60,15 @@ public class CrateScreen extends AbstractContainerScreen<CrateMenu>
         this.button.setIcon(ICONS_TEXTURE, this.locked ? 0 : 16, 0);
         this.button.setMessage(Component.translatable(this.locked ? "gui.button.cfm.locked" : "gui.button.cfm.unlocked"));
         UUID ownerUuid = this.menu.getBlockEntity().getOwner();
-        this.button.visible = ownerUuid == null || this.playerId.equals(ownerUuid);
+        this.button.setVisible(ownerUuid == null || this.playerId.equals(ownerUuid));
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks)
+    public void extractBackground(GuiGraphicsExtractor graphics)
     {
-        super.extractBackground(graphics, mouseX, mouseY, partialTicks);
+        super.extractBackground(graphics);
         int startX = (this.width - this.imageWidth) / 2;
         int startY = (this.height - this.imageHeight) / 2;
-        graphics.blit(RenderPipelines.GUI_TEXTURED, GUI_TEXTURE, startX, startY, 0, 0, this.imageWidth, this.imageHeight, 256, 256);
+        graphics.blit(GuiPipeline.TEXTURED, GUI_TEXTURE, startX, startY, 0, 0, this.imageWidth, this.imageHeight, 256, 256);
     }
 }

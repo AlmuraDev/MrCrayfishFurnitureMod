@@ -2,10 +2,10 @@ package com.mrcrayfish.furniture.client.gui.widget.button;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.screens.inventory.tooltip.DefaultTooltipPositioner;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.ARGB;
@@ -37,11 +37,11 @@ public class IconButton extends Button
     }
 
     @Override
-    protected void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks)
+    protected void extractContents(GuiGraphicsExtractor graphics)
     {
         this.extractDefaultSprite(graphics);
         int color = this.active ? ARGB.white(this.alpha) : ARGB.colorFromFloat(this.alpha, 0.5F, 0.5F, 0.5F);
-        graphics.blit(RenderPipelines.GUI_TEXTURED, this.iconResource, this.getX() + 2, this.getY() + 2, this.iconU, this.iconV, 16, 16, 256, 256, color);
+        graphics.blit(GuiPipeline.TEXTURED, this.iconResource, this.getX() + 2, this.getY() + 2, this.iconU, this.iconV, 16, 16, 256, 256, color);
     }
 
     @Override
@@ -55,13 +55,15 @@ public class IconButton extends Button
      * Shows the tooltip at the mouse rather than above the button
      */
     @Override
-    protected void extractTooltipForNextRenderPass(GuiGraphicsExtractor graphics, int mouseX, int mouseY)
+    protected void extractTooltipForNextRenderPass(GuiGraphicsExtractor graphics)
     {
+        final int mouseX = graphics.mouseX();
+        final int mouseY = graphics.mouseY();
         if(this.tooltip != null && this.isHovered())
         {
             graphics.setTooltipForNextFrame(Minecraft.getInstance().font, this.tooltip.toCharSequence(Minecraft.getInstance()), DefaultTooltipPositioner.INSTANCE, mouseX, mouseY, false);
             return;
         }
-        super.extractTooltipForNextRenderPass(graphics, mouseX, mouseY);
+        super.extractTooltipForNextRenderPass(graphics);
     }
 }

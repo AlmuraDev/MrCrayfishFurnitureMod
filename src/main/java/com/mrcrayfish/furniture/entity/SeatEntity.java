@@ -139,7 +139,7 @@ public class SeatEntity extends Entity
     {
         passenger.setYBodyRot(this.getYRot());
         float wrappedYaw = Mth.wrapDegrees(passenger.getYRot() - this.getYRot());
-        float clampedYaw = Mth.clamp(wrappedYaw, -120.0F, 120.0F);
+        float clampedYaw = Math.clamp(wrappedYaw, -120.0F, 120.0F);
         passenger.yRotO += clampedYaw - wrappedYaw;
         passenger.setYRot(passenger.getYRot() + clampedYaw - wrappedYaw);
         passenger.setYHeadRot(passenger.getYRot());

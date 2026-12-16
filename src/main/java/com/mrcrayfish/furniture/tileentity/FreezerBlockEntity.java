@@ -142,7 +142,7 @@ public class FreezerBlockEntity extends BasicLootBlockEntity
         }
         else if(blockEntity.freezeTime > 0)
         {
-            blockEntity.freezeTime = Mth.clamp(blockEntity.freezeTime - 2, 0, blockEntity.freezeTimeTotal);
+            blockEntity.freezeTime = Math.clamp(blockEntity.freezeTime - 2, 0, blockEntity.freezeTimeTotal);
         }
 
         if(shouldMarkDirty)

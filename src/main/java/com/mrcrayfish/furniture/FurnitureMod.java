@@ -19,7 +19,6 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.config.ModConfig;
-import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.OnDatapackSyncEvent;
 import org.apache.logging.log4j.LogManager;
@@ -45,9 +44,9 @@ public class FurnitureMod
         ModRecipeTypes.REGISTER.register(modBus);
         ModRecipeSerializers.REGISTER.register(modBus);
         ModCreativeTabs.REGISTER.register(modBus);
+        CommonHandler.DISPENSE_BEHAVIOR_TYPES.register(modBus);
         container.registerConfig(ModConfig.Type.LOCAL, FurnitureConfig.commonSpec);
         modBus.addListener(PacketHandler::register);
-        modBus.addListener(this::onCommonSetup);
         modBus.addListener(CapabilitySetup::onRegisterCapabilities);
         DataSetup.register(modBus);
         NeoForge.EVENT_BUS.register(new ProtectionEvents());
@@ -55,10 +54,5 @@ public class FurnitureMod
         // what MineBay sells, so clients get those recipes
         NeoForge.EVENT_BUS.addListener(OnDatapackSyncEvent.class, event -> event.sendRecipes(ModRecipeTypes.FREEZER_SOLIDIFY.get(),
                 ModRecipeTypes.OVEN_BAKING.get(), ModRecipeTypes.MICROWAVE_HEATING.get(), ModRecipeTypes.TOASTING.get(), ModRecipeTypes.MINEBAY.get(), ModRecipeTypes.CHOPPING.get()));
-    }
-
-    private void onCommonSetup(FMLCommonSetupEvent event)
-    {
-        event.enqueueWork(CommonHandler::setup);
     }
 }

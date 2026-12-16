@@ -9,9 +9,10 @@ import net.minecraft.data.tags.TagAppender;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.TagBuilder;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.neoforged.neoforge.common.data.BlockTagsProvider;
 
+import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
 
 /**
@@ -109,13 +110,13 @@ public class BlockTagGen extends BlockTagsProvider
         // Dynamically gets all wooden blocks and marks them as mineable with an axe
         TagAppender<Block> mineableWithAxe = this.tag(BlockTags.MINEABLE_WITH_AXE);
         ModBlocks.REGISTER.getEntries().stream()
-                .filter(s -> s.get().defaultBlockState().getSoundType() == SoundType.WOOD)
+                .filter(s -> s.get().defaultBlockState().getSounds().equals(Optional.of(BlockSoundSets.WOOD)))
                 .forEach(holder -> mineableWithAxe.add(holder.key()));
 
         // Dynamically gets all stone blocks and marks them as mineable with an pickaxe
         TagAppender<Block> mineableWithPickaxe = this.tag(BlockTags.MINEABLE_WITH_PICKAXE);
         ModBlocks.REGISTER.getEntries().stream()
-                .filter(s -> s.get().defaultBlockState().getSoundType() == SoundType.STONE || s.get().defaultBlockState().getSoundType() == SoundType.METAL)
+                .filter(s -> s.get().defaultBlockState().getSounds().equals(Optional.of(BlockSoundSets.STONE)) || s.get().defaultBlockState().getSounds().equals(Optional.of(BlockSoundSets.METAL)))
                 .forEach(holder -> mineableWithPickaxe.add(holder.key()));
     }
 }

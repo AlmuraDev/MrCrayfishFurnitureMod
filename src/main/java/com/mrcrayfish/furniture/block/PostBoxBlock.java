@@ -1,5 +1,6 @@
 package com.mrcrayfish.furniture.block;
 
+import com.mrcrayfish.furniture.util.MenuHelper;
 import net.minecraft.world.item.ItemStack;
 import org.jspecify.annotations.Nullable;
 import com.google.common.collect.ImmutableList;
@@ -77,7 +78,7 @@ public class PostBoxBlock extends FurnitureHorizontalBlock
         {
             // Sends the mail boxes the player can send to when the post box opens
             List<MailBoxEntry> mailBoxes = PostOffice.getMailBoxes(serverPlayer).stream().map(MailBox::toEntry).toList();
-            serverPlayer.openMenu(this.getMenuProvider(state, level, pos), buffer -> MailBoxEntry.LIST_STREAM_CODEC.encode(buffer, mailBoxes));
+            MenuHelper.openMenu(serverPlayer, this.getMenuProvider(state, level, pos), buffer -> MailBoxEntry.LIST_STREAM_CODEC.encode(buffer, mailBoxes));
         }
         return InteractionResult.SUCCESS;
     }

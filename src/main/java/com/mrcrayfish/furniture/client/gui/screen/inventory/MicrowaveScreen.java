@@ -43,7 +43,7 @@ public class MicrowaveScreen extends ApplianceScreen<MicrowaveMenu>
 
     // The microwave has no room for its name
     @Override
-    protected void extractLabels(GuiGraphicsExtractor graphics, int mouseX, int mouseY)
+    protected void extractLabels(GuiGraphicsExtractor graphics)
     {
         graphics.text(this.font, this.playerInventoryTitle, this.inventoryLabelX, this.inventoryLabelY, -12566464, false);
     }

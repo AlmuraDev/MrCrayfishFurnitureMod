@@ -19,7 +19,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.ItemUtils;
 import net.minecraft.world.item.alchemy.PotionContents;
-import net.neoforged.neoforge.fluids.FluidType;
+import net.neoforged.neoforge.fluids.FluidInstance;
 import net.neoforged.neoforge.transfer.fluid.FluidUtil;
 import net.minecraft.world.item.alchemy.Potions;
 import net.minecraft.world.level.BlockGetter;
@@ -105,7 +105,7 @@ public class KitchenSinkBlock extends FurnitureHorizontalBlock implements Entity
                 ItemStack waterPotion = PotionContents.createItemStack(Items.POTION, Potions.WATER);
                 playerEntity.setItemInHand(hand, ItemUtils.createFilledResult(heldItem, playerEntity, waterPotion));
                 level.playSound(null, pos, SoundEvents.BOTTLE_FILL, SoundSource.BLOCKS, 1.0F, 1.0F);
-                sink.drain(FluidType.BUCKET_VOLUME);
+                sink.drain(FluidInstance.BUCKET_VOLUME);
             }
             return InteractionResult.SUCCESS;
         }
@@ -120,7 +120,7 @@ public class KitchenSinkBlock extends FurnitureHorizontalBlock implements Entity
         BlockPos waterPos = pos.below().below();
         if(this.isWaterSource(level, waterPos) && sink.getFluidAmount() < sink.getCapacity())
         {
-            sink.fill(Fluids.WATER, FluidType.BUCKET_VOLUME);
+            sink.fill(Fluids.WATER, FluidInstance.BUCKET_VOLUME);
             level.playSound(null, pos.getX() + 0.5, pos.getY() + 1.0, pos.getZ() + 0.5, SoundEvents.BUCKET_EMPTY, SoundSource.BLOCKS, 1.0F, 1.0F);
 
             Direction direction = state.getValue(DIRECTION);

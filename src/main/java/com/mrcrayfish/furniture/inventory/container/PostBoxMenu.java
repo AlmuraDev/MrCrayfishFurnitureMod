@@ -34,19 +34,19 @@ public class PostBoxMenu extends AbstractContainerMenu
         this.access = access;
         this.mailBoxes = ImmutableList.copyOf(mailBoxes);
 
-        this.addSlot(new Slot(this.mailInput, 0, 149, 33));
+        this.addSlot(new Slot(this.mailInput, 0, 149, 33, Slot.Section.CONTAINER));
 
         for(int y = 0; y < 3; y++)
         {
             for(int x = 0; x < 9; x++)
             {
-                this.addSlot(new Slot(playerInventory, x + y * 9 + 9, 8 + x * 18, 105 + y * 18));
+                this.addSlot(new Slot(playerInventory, x + y * 9 + 9, 8 + x * 18, 105 + y * 18, Slot.Section.INVENTORY));
             }
         }
 
         for(int x = 0; x < 9; x++)
         {
-            this.addSlot(new Slot(playerInventory, x, 8 + x * 18, 163));
+            this.addSlot(new Slot(playerInventory, x, 8 + x * 18, 163, Slot.Section.HOTBAR));
         }
     }
 

@@ -1,5 +1,6 @@
 package com.mrcrayfish.furniture.client.color;
 
+import com.mrcrayfish.furniture.util.DyeColors;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.client.color.item.ItemTintSource;
 import net.minecraft.client.multiplayer.ClientLevel;
@@ -22,7 +23,7 @@ public record TrampolineColorSource() implements ItemTintSource
     public int calculate(ItemStack stack, @Nullable ClientLevel level, @Nullable LivingEntity owner)
     {
         DyeColor color = stack.get(DataComponents.BASE_COLOR);
-        return color != null ? ARGB.opaque(color.getMapColor().col) : -1;
+        return color != null ? ARGB.opaque(DyeColors.mapColor(color).col) : -1;
     }
 
     @Override

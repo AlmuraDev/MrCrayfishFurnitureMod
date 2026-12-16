@@ -3,9 +3,9 @@ package com.mrcrayfish.furniture.client.gui.screen.inventory;
 import com.mrcrayfish.furniture.Reference;
 import com.mrcrayfish.furniture.inventory.container.ApplianceMenu;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
@@ -75,9 +75,11 @@ public abstract class ApplianceScreen<T extends ApplianceMenu<?>> extends Abstra
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks)
+    public void extractBackground(GuiGraphicsExtractor graphics)
     {
-        super.extractBackground(graphics, mouseX, mouseY, partialTicks);
+        final int mouseX = graphics.mouseX();
+        final int mouseY = graphics.mouseY();
+        super.extractBackground(graphics);
         this.blit(graphics, 0, 0, 0, 0, this.imageWidth, this.imageHeight);
         this.extractProgress(graphics, mouseX, mouseY);
     }
@@ -91,7 +93,7 @@ public abstract class ApplianceScreen<T extends ApplianceMenu<?>> extends Abstra
     {
         if(width > 0 && height > 0)
         {
-            graphics.blit(RenderPipelines.GUI_TEXTURED, this.texture, this.leftPos + x, this.topPos + y, u, v, width, height, 256, 256);
+            graphics.blit(GuiPipeline.TEXTURED, this.texture, this.leftPos + x, this.topPos + y, u, v, width, height, 256, 256);
         }
     }
 

@@ -34,13 +34,13 @@ public class CrateMenu extends AbstractContainerMenu
         {
             for(int x = 0; x < 9; x++)
             {
-                this.addSlot(new Slot(playerInventory, x + y * 9 + 9, 8 + x * 18, 84 + y * 18));
+                this.addSlot(new Slot(playerInventory, x + y * 9 + 9, 8 + x * 18, 84 + y * 18, Slot.Section.INVENTORY));
             }
         }
 
         for(int x = 0; x < 9; x++)
         {
-            this.addSlot(new Slot(playerInventory, x, 8 + x * 18, 142));
+            this.addSlot(new Slot(playerInventory, x, 8 + x * 18, 142, Slot.Section.HOTBAR));
         }
     }
 

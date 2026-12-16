@@ -1,5 +1,6 @@
 package com.mrcrayfish.furniture.block;
 
+import com.mrcrayfish.furniture.util.MenuHelper;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.server.permissions.Permissions;
@@ -124,7 +125,7 @@ public class CrateBlock extends FurnitureHorizontalBlock implements IPortableInv
         {
             if(level.getBlockEntity(pos) instanceof CrateBlockEntity blockEntity)
             {
-                player.openMenu(blockEntity, pos);
+                MenuHelper.openMenu(player, blockEntity, pos);
             }
         }
         return InteractionResult.SUCCESS;

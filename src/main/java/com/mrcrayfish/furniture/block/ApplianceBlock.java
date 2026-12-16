@@ -1,5 +1,6 @@
 package com.mrcrayfish.furniture.block;
 
+import com.mrcrayfish.furniture.util.MenuHelper;
 import com.mrcrayfish.furniture.tileentity.Appliance;
 import com.mrcrayfish.furniture.util.VoxelShapeHelper;
 import net.minecraft.core.BlockPos;
@@ -59,7 +60,7 @@ public abstract class ApplianceBlock extends FurnitureHorizontalBlock implements
 
         if(!level.isClientSide() && level.getBlockEntity(pos) instanceof MenuProvider provider)
         {
-            player.openMenu(provider, pos);
+            MenuHelper.openMenu(player, provider, pos);
         }
         return InteractionResult.SUCCESS;
     }

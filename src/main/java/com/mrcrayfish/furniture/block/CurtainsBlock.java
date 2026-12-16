@@ -88,7 +88,7 @@ public class CurtainsBlock extends FurnitureHorizontalBlock
         {
             BlockState toggled = state.cycle(OPEN);
             level.setBlock(pos, toggled.setValue(TYPE, getType(level, pos, toggled)), Block.UPDATE_ALL);
-            level.playSound(null, pos, SoundEvents.WOOL_PLACE, SoundSource.BLOCKS, 0.6F, toggled.getValue(OPEN) ? 1.2F : 0.9F);
+            level.playSound(null, pos, SoundEvents.WOOL.placeSound().orElseThrow().value(), SoundSource.BLOCKS, 0.6F, toggled.getValue(OPEN) ? 1.2F : 0.9F);
         }
         return InteractionResult.SUCCESS;
     }

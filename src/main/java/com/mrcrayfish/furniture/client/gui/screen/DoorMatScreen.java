@@ -4,10 +4,10 @@ import com.mrcrayfish.furniture.Reference;
 import com.mrcrayfish.furniture.network.message.C2SMessageSetDoorMat;
 import com.mrcrayfish.furniture.tileentity.DoorMatBlockEntity;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.FormattedText;
@@ -77,22 +77,22 @@ public class DoorMatScreen extends Screen
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks)
+    public void extractBackground(GuiGraphicsExtractor graphics)
     {
-        super.extractBackground(graphics, mouseX, mouseY, partialTicks);
+        super.extractBackground(graphics);
         int startX = (this.width - this.xSize) / 2;
         int startY = (this.height - this.ySize) / 2;
-        graphics.blit(RenderPipelines.GUI_TEXTURED, GUI_TEXTURE, startX, startY, 0, 0, this.xSize, this.ySize, 256, 256);
+        graphics.blit(GuiPipeline.TEXTURED, GUI_TEXTURE, startX, startY, 0, 0, this.xSize, this.ySize, 256, 256);
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks)
+    public void extractRenderState(GuiGraphicsExtractor graphics)
     {
-        super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
+        super.extractRenderState(graphics);
         int startX = (this.width - this.xSize) / 2;
         int startY = (this.height - this.ySize) / 2;
         graphics.text(this.font, this.title, startX + 8, startY + 6, 0xFF404040);
-        this.nameField.extractRenderState(graphics, mouseX, mouseY, partialTicks);
+        this.nameField.extractRenderState(graphics);
     }
 
     private boolean isValidName()

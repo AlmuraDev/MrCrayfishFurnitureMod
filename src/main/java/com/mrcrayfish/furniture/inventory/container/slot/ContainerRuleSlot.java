@@ -12,7 +12,7 @@ public class ContainerRuleSlot extends Slot
 {
     public ContainerRuleSlot(Container container, int index, int x, int y)
     {
-        super(container, index, x, y);
+        super(container, index, x, y, Section.CONTAINER);
     }
 
     @Override

@@ -1,5 +1,6 @@
 package com.mrcrayfish.furniture.block;
 
+import com.mrcrayfish.furniture.util.MenuHelper;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import org.jspecify.annotations.Nullable;
 import com.google.common.collect.ImmutableList;
@@ -107,7 +108,7 @@ public class FreezerBlock extends FurnitureHorizontalBlock implements EntityBloc
             {
                 if(level.getBlockEntity(pos) instanceof FreezerBlockEntity blockEntity)
                 {
-                    player.openMenu(blockEntity, pos);
+                    MenuHelper.openMenu(player, blockEntity, pos);
                 }
             }
         }

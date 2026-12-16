@@ -1,12 +1,12 @@
-# Builds the NeoForge 26.3 mod on every push and pull request to 4.0, and keeps the jar as a download on the run.
+# Builds the NeoForge 26.4 mod on every push and pull request to 4.1, and keeps the jar as a download on the run.
 # The recipes, loot tables and tags are committed under src/generated, so this does not run the data generators.
 name: Build
 
 on:
   push:
-    branches: [ '4.0' ]
+    branches: [ '4.1' ]
   pull_request:
-    branches: [ '4.0' ]
+    branches: [ '4.1' ]
   workflow_dispatch:
 
 permissions:

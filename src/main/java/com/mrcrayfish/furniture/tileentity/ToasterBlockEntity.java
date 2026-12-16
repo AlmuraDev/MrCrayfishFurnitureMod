@@ -7,6 +7,7 @@ import com.mrcrayfish.furniture.item.crafting.ToastingRecipe;
 import com.mrcrayfish.furniture.util.BlockEntityUtil;
 import com.mrcrayfish.furniture.util.RecipeLookup;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
 import net.minecraft.nbt.CompoundTag;
@@ -177,7 +178,7 @@ public class ToasterBlockEntity extends BlockEntity implements Appliance
     }
 
     @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider registries)
+    public CompoundTag getUpdateTag(HolderGetter.Provider registries)
     {
         return this.saveWithoutMetadata(registries);
     }

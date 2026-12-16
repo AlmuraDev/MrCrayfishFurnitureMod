@@ -53,7 +53,7 @@ public class TagButton extends Button
     }
 
     @Override
-    protected void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks)
+    protected void extractContents(GuiGraphicsExtractor graphics)
     {
         int width = this.toggled ? 32 : 28;
         this.drawRotatedTab(graphics, this.toggled ? TAB_SELECTED : TAB_UNSELECTED, this.getX(), this.getY(), width, 26);
@@ -97,13 +97,15 @@ public class TagButton extends Button
      * Shows the tooltip at the mouse rather than beside the button
      */
     @Override
-    protected void extractTooltipForNextRenderPass(GuiGraphicsExtractor graphics, int mouseX, int mouseY)
+    protected void extractTooltipForNextRenderPass(GuiGraphicsExtractor graphics)
     {
+        final int mouseX = graphics.mouseX();
+        final int mouseY = graphics.mouseY();
         if(this.tooltip != null && this.isHovered())
         {
             graphics.setTooltipForNextFrame(Minecraft.getInstance().font, this.tooltip.toCharSequence(Minecraft.getInstance()), DefaultTooltipPositioner.INSTANCE, mouseX, mouseY, false);
             return;
         }
-        super.extractTooltipForNextRenderPass(graphics, mouseX, mouseY);
+        super.extractTooltipForNextRenderPass(graphics);
     }
 }

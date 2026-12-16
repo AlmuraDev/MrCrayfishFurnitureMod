@@ -54,7 +54,7 @@ public class GrillBlockEntityRenderer implements BlockEntityRenderer<GrillBlockE
         {
             state.grill[j] = this.resolve(tileEntity, grill.get(j));
             state.rotations[j] = rotations[j];
-            state.flipProgress[j] = tileEntity.isFlipping(j) ? Mth.clamp(tileEntity.getFlippingCount(j) + partialTicks, 0F, GrillBlockEntity.MAX_FLIPPING_COUNTER) / GrillBlockEntity.MAX_FLIPPING_COUNTER : -1F;
+            state.flipProgress[j] = tileEntity.isFlipping(j) ? Math.clamp(tileEntity.getFlippingCount(j) + partialTicks, 0F, GrillBlockEntity.MAX_FLIPPING_COUNTER) / GrillBlockEntity.MAX_FLIPPING_COUNTER : -1F;
             state.flipped[j] = tileEntity.isFlipped(j);
         }
 

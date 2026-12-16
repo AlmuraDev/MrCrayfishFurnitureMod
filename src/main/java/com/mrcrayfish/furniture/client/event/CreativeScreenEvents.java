@@ -130,20 +130,20 @@ public class CreativeScreenEvents
     {
         if(tab == ModCreativeTabs.MAIN.get())
         {
-            this.btnScrollUp.visible = true;
-            this.btnScrollDown.visible = true;
-            this.btnEnableAll.visible = true;
-            this.btnDisableAll.visible = true;
+            this.btnScrollUp.setVisible(true);
+            this.btnScrollDown.setVisible(true);
+            this.btnEnableAll.setVisible(true);
+            this.btnDisableAll.setVisible(true);
             this.updateTagButtons();
             this.updateItems(screen);
         }
         else
         {
-            this.btnScrollUp.visible = false;
-            this.btnScrollDown.visible = false;
-            this.btnEnableAll.visible = false;
-            this.btnDisableAll.visible = false;
-            this.buttons.forEach(button -> button.visible = false);
+            this.btnScrollUp.setVisible(false);
+            this.btnScrollDown.setVisible(false);
+            this.btnEnableAll.setVisible(false);
+            this.btnDisableAll.setVisible(false);
+            this.buttons.forEach(button -> button.setVisible(false));
         }
     }
 
@@ -159,7 +159,7 @@ public class CreativeScreenEvents
                     this.updateItems(creativeScreen);
                 }
             });
-            tagButton.visible = false;
+            tagButton.setVisible(false);
             tagButtons.add(tagButton);
         }
         return tagButtons;
@@ -167,12 +167,12 @@ public class CreativeScreenEvents
 
     private void updateTagButtons()
     {
-        this.buttons.forEach(button -> button.visible = false);
+        this.buttons.forEach(button -> button.setVisible(false));
         for(int i = startIndex; i < startIndex + 4 && i < this.buttons.size(); i++)
         {
             TagButton button = this.buttons.get(i);
             button.setY(this.guiCenterY + 29 * (i - startIndex) + 11);
-            button.visible = true;
+            button.setVisible(true);
         }
         this.btnScrollUp.active = startIndex > 0;
         this.btnScrollDown.active = startIndex <= this.filters.size() - 4 - 1;

@@ -1,5 +1,6 @@
 package com.mrcrayfish.furniture.client;
 
+import com.mrcrayfish.furniture.util.DyeColors;
 import com.mrcrayfish.furniture.Reference;
 import com.mrcrayfish.furniture.client.color.TrampolineColorSource;
 import com.mrcrayfish.furniture.core.ModBlocks;
@@ -35,6 +36,8 @@ import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.client.network.event.RegisterClientPayloadHandlersEvent;
 import net.neoforged.neoforge.registries.DeferredBlock;
+import net.neoforged.neoforge.registries.RegisterEvent;
+import net.minecraft.client.core.registries.ClientRegistries;
 
 import java.util.Arrays;
 import java.util.List;
@@ -84,9 +87,12 @@ public class FurnitureClient
         });
     }
 
-    private static void onRegisterItemTints(RegisterColorHandlersEvent.ItemTintSources event)
+    /**
+     * Item tint source types are a client registry on 26.4.
+     */
+    private static void onRegisterItemTints(RegisterEvent event)
     {
-        event.register(Identifier.fromNamespaceAndPath(Reference.MOD_ID, "trampoline_color"), TrampolineColorSource.MAP_CODEC);
+        event.register(ClientRegistries.ITEM_TINT_SOURCE_TYPE, helper -> helper.register(Identifier.fromNamespaceAndPath(Reference.MOD_ID, "trampoline_color"), TrampolineColorSource.MAP_CODEC));
     }
 
     /**
@@ -158,7 +164,7 @@ public class FurnitureClient
             {
                 if(level.getBlockEntity(pos) instanceof TrampolineBlockEntity trampoline)
                 {
-                    return ARGB.opaque(trampoline.getColour().getMapColor().col);
+                    return ARGB.opaque(DyeColors.mapColor(trampoline.getColour()).col);
                 }
                 return WHITE;
             }

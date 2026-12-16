@@ -1,6 +1,6 @@
 package com.mrcrayfish.furniture.util;
 
-import net.minecraft.core.HolderLookup;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.util.ProblemReporter;
 import net.minecraft.world.level.Level;
@@ -35,9 +35,9 @@ public class BlockEntityUtil
     }
 
     /**
-     * Writes only what the client needs into an update tag, for {@link BlockEntity#getUpdateTag(HolderLookup.Provider)}.
+     * Writes only what the client needs into an update tag, for {@link BlockEntity#getUpdateTag(HolderGetter.Provider)}.
      */
-    public static CompoundTag createUpdateTag(HolderLookup.Provider registries, Consumer<ValueOutput> writer)
+    public static CompoundTag createUpdateTag(HolderGetter.Provider registries, Consumer<ValueOutput> writer)
     {
         TagValueOutput output = TagValueOutput.createWithContext(ProblemReporter.DISCARDING, registries);
         writer.accept(output);

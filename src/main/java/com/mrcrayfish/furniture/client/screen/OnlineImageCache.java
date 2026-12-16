@@ -5,7 +5,9 @@ import com.mrcrayfish.furniture.FurnitureMod;
 import com.mrcrayfish.furniture.Reference;
 import com.mrcrayfish.furniture.client.ClientConfig;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.texture.DynamicTexture;
+import com.mojang.blaze3d.systems.RenderSystem;
+import net.minecraft.client.renderer.texture.ExternalTextureProvider;
+import net.minecraft.client.renderer.texture.TextureResources;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Util;
 import org.jspecify.annotations.Nullable;
@@ -66,6 +68,8 @@ public final class OnlineImageCache
         private Status status = Status.LOADING;
         private String error = "";
         private List<Identifier> frames = List.of();
+        // 26.4 has no DynamicTexture: the GPU textures and images behind the frames, closed when released
+        private List<Runnable> closers = List.of();
         private int[] delays = new int[0];
         private int totalDelay;
         private int width;
@@ -367,6 +371,7 @@ public final class OnlineImageCache
         }
 
         List<Identifier> frames = new ArrayList<>();
+        List<Runnable> closers = new ArrayList<>();
         int id = nextId++;
         for(int i = 0; i < decoded.frames().size(); i++)
         {
@@ -380,11 +385,18 @@ public final class OnlineImageCache
                 }
             }
             Identifier location = Identifier.fromNamespaceAndPath(Reference.MOD_ID, "online/" + id + "/" + i);
-            Minecraft.getInstance().getTextureManager().register(location, new DynamicTexture(location::toString, image));
+            TextureResources resources = TextureResources.from2dImage(location::toString, image);
+            image.writeToGpuTexture(RenderSystem.getDevice().createCommandEncoder(), resources.texture());
+            Minecraft.getInstance().getTextureManager().registerProvider(location, new ExternalTextureProvider(resources));
             frames.add(location);
+            closers.add(() -> {
+                resources.close();
+                image.close();
+            });
         }
 
         picture.frames = frames;
+        picture.closers = closers;
         picture.delays = decoded.delays();
         picture.totalDelay = 0;
         for(int delay : decoded.delays())
@@ -408,6 +420,8 @@ public final class OnlineImageCache
             {
                 Minecraft.getInstance().getTextureManager().release(frame);
             }
+            // Releasing doesn't close a provided texture
+            old.closers.forEach(Runnable::run);
         }
     }
 

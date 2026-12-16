@@ -23,7 +23,7 @@ public class BinMenu extends ApplianceMenu<BinBlockEntity>
         {
             for(int j = 0; j < 3; j++)
             {
-                this.addSlot(new Slot(blockEntity, j + i * 3, 62 + j * 18, 18 + i * 18));
+                this.addSlot(new Slot(blockEntity, j + i * 3, 62 + j * 18, 18 + i * 18, Slot.Section.CONTAINER));
             }
         }
         this.addPlayerSlots(playerInventory, 115);

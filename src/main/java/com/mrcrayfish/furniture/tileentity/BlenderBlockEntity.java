@@ -6,6 +6,7 @@ import com.mrcrayfish.furniture.core.ModSounds;
 import com.mrcrayfish.furniture.item.crafting.BlendingRecipe;
 import com.mrcrayfish.furniture.util.BlockEntityUtil;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
 import net.minecraft.nbt.CompoundTag;
@@ -228,7 +229,7 @@ public class BlenderBlockEntity extends BlockEntity implements Appliance
     }
 
     @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider registries)
+    public CompoundTag getUpdateTag(HolderGetter.Provider registries)
     {
         return this.saveWithoutMetadata(registries);
     }

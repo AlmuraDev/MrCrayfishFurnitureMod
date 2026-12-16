@@ -1,5 +1,6 @@
 package com.mrcrayfish.furniture.client.renderer.tileentity;
 
+import com.mrcrayfish.furniture.util.DyeColors;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import com.mrcrayfish.furniture.block.FurnitureHorizontalBlock;
@@ -42,7 +43,7 @@ public class DigitalClockBlockEntityRenderer implements BlockEntityRenderer<Digi
     {
         BlockEntityRenderer.super.extractRenderState(clock, state, partialTicks, cameraPosition, breakProgress);
         state.direction = clock.getBlockState().getValue(FurnitureHorizontalBlock.DIRECTION).get2DDataValue();
-        state.colour = ARGB.opaque(clock.getTextColour().getTextColor());
+        state.colour = ARGB.opaque(DyeColors.textColor(clock.getTextColour()));
         long time = clock.getLevel() != null ? clock.getLevel().getDefaultClockTime() : 0;
         state.time = formatTime(time);
     }

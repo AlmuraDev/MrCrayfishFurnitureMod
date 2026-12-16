@@ -1,5 +1,6 @@
 package com.mrcrayfish.furniture.core;
 
+import com.mrcrayfish.furniture.common.CommonHandler;
 import com.mrcrayfish.furniture.Reference;
 import com.mrcrayfish.furniture.item.DrinkItem;
 import com.mrcrayfish.furniture.item.FirewoodItem;
@@ -22,7 +23,7 @@ public class ModItems
 {
     public static final DeferredRegister.Items REGISTER = DeferredRegister.createItems(Reference.MOD_ID);
 
-    public static final DeferredItem<Item> SPATULA = REGISTER.registerItem("spatula", Item::new, () -> new Item.Properties().sword(ToolMaterial.IRON, 3, -1.4F));
+    public static final DeferredItem<Item> SPATULA = REGISTER.registerItem("spatula", Item::new, () -> new Item.Properties().sword(ToolMaterial.IRON, 3, -1.4F).dispensed(CommonHandler.SPATULA_DISPENSE));
 
     // Places and builds up a fire pit (the 1.12.2 log item)
     public static final DeferredItem<FirewoodItem> FIREWOOD = REGISTER.registerItem("firewood", props -> new FirewoodItem(ModBlocks.FIRE_PIT.get(), props), () -> new Item.Properties().stacksTo(16));

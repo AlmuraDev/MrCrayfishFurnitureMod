@@ -4,9 +4,9 @@ import com.mrcrayfish.furniture.Reference;
 import com.mrcrayfish.furniture.inventory.container.ComputerMenu;
 import com.mrcrayfish.furniture.item.crafting.MineBayRecipe;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
@@ -48,11 +48,13 @@ public class ComputerScreen extends AbstractContainerScreen<ComputerMenu>
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks)
+    public void extractBackground(GuiGraphicsExtractor graphics)
     {
-        super.extractBackground(graphics, mouseX, mouseY, partialTicks);
+        final int mouseX = graphics.mouseX();
+        final int mouseY = graphics.mouseY();
+        super.extractBackground(graphics);
         // The monitor reaches above the screen's top, as in 1.12.2
-        graphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, this.leftPos, this.topPos - 10, 0, 0, this.imageWidth, this.imageHeight + 21, 256, 256);
+        graphics.blit(GuiPipeline.TEXTURED, TEXTURE, this.leftPos, this.topPos - 10, 0, 0, this.imageWidth, this.imageHeight + 21, 256, 256);
 
         List<RecipeHolder<MineBayRecipe>> offers = this.menu.getOffers();
         if(offers.isEmpty())
@@ -92,7 +94,7 @@ public class ComputerScreen extends AbstractContainerScreen<ComputerMenu>
 
     // The monitor has no room for the name
     @Override
-    protected void extractLabels(GuiGraphicsExtractor graphics, int mouseX, int mouseY)
+    protected void extractLabels(GuiGraphicsExtractor graphics)
     {
         graphics.text(this.font, this.playerInventoryTitle, this.inventoryLabelX, this.inventoryLabelY, -12566464, false);
     }

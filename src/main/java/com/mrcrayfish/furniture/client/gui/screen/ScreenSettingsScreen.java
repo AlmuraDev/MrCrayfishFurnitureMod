@@ -92,17 +92,17 @@ public class ScreenSettingsScreen extends Screen
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks)
+    public void extractBackground(GuiGraphicsExtractor graphics)
     {
-        super.extractBackground(graphics, mouseX, mouseY, partialTicks);
+        super.extractBackground(graphics);
         graphics.fill(this.left - 1, this.top - 1, this.left + WIDTH + 1, this.top + this.panelHeight() + 1, BORDER);
         graphics.fill(this.left, this.top, this.left + WIDTH, this.top + this.panelHeight(), PANEL);
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks)
+    public void extractRenderState(GuiGraphicsExtractor graphics)
     {
-        super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
+        super.extractRenderState(graphics);
         graphics.text(this.font, this.title, this.left + PADDING, this.top + PADDING, 0xFFFFFFFF);
     }
 

@@ -1,5 +1,6 @@
 package com.mrcrayfish.furniture.block;
 
+import com.mrcrayfish.furniture.util.MenuHelper;
 import org.jspecify.annotations.Nullable;
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableMap;
@@ -106,7 +107,7 @@ public class MailBoxBlock extends FurnitureHorizontalBlock implements EntityBloc
                 blockEntity.updateIdAndAttemptClaim(serverPlayer);
                 blockEntity.updateOwnerName(serverPlayer);
                 BlockEntityUtil.sendUpdatePacket(blockEntity);
-                serverPlayer.openMenu(blockEntity, pos);
+                MenuHelper.openMenu(serverPlayer, blockEntity, pos);
             }
         }
         return InteractionResult.SUCCESS;

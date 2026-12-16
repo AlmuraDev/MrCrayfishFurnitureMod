@@ -1,5 +1,6 @@
 package com.mrcrayfish.furniture.network.play;
 
+import com.mrcrayfish.furniture.util.MenuHelper;
 import com.mrcrayfish.furniture.common.mail.Mail;
 import com.mrcrayfish.furniture.common.mail.PostOffice;
 import com.mrcrayfish.furniture.inventory.container.CrateMenu;
@@ -59,7 +60,7 @@ public class ServerPlayHandler
             return;
 
         BlockEntityUtil.sendUpdatePacket(blockEntity);
-        player.openMenu(blockEntity, message.getPos());
+        MenuHelper.openMenu(player, blockEntity, message.getPos());
     }
 
     public static void handleSendMailMessage(ServerPlayer player, C2SMessageSendMail message)
@@ -131,6 +132,6 @@ public class ServerPlayHandler
             return;
 
         BlockEntityUtil.sendUpdatePacket(mailBox);
-        player.openMenu(mailBox, message.getPos());
+        MenuHelper.openMenu(player, mailBox, message.getPos());
     }
 }
