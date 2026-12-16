@@ -25,3 +25,6 @@ logs
 classes
 # 26.3 dev runs
 runs
+
+# The bin furniture sounds, not build output
+!src/main/resources/assets/cfm/sounds/block/bin/
