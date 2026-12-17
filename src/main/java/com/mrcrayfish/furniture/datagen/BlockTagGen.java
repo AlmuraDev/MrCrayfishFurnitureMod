@@ -1,6 +1,5 @@
 package com.mrcrayfish.furniture.datagen;
 
-import com.mrcrayfish.furniture.Reference;
 import com.mrcrayfish.furniture.common.ModTags;
 import com.mrcrayfish.furniture.core.ModBlocks;
 import net.minecraft.core.HolderLookup;
@@ -22,7 +21,7 @@ public class BlockTagGen extends BlockTagsProvider
 {
     public BlockTagGen(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider)
     {
-        super(output, lookupProvider, Reference.MOD_ID);
+        super(output, lookupProvider);
     }
 
     @Override

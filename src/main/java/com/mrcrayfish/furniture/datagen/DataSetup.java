@@ -36,6 +36,7 @@ public class DataSetup
      */
     private static void onGatherData(GatherDataEvent event)
     {
-        event.createBlockAndItemTags(BlockTagGen::new, ItemTagGen::new);
+        BlockTagGen blockTags = event.addProvider(BlockTagGen::new);
+        event.addProvider((output, registries) -> new ItemTagGen(output, registries, blockTags.contentsGetter()));
     }
 }

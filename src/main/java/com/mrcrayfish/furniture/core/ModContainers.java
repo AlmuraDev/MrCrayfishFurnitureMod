@@ -28,7 +28,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.MenuType;
-import net.neoforged.neoforge.network.IContainerFactory;
+import net.neoforged.neoforge.network.ExtendedMenuSupplier;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
@@ -91,7 +91,7 @@ public class ModContainers
         return new BinMenu(windowId, playerInventory, (BinBlockEntity) playerInventory.player.level().getBlockEntity(data.readBlockPos()));
     });
 
-    private static <T extends AbstractContainerMenu> DeferredHolder<MenuType<?>, MenuType<T>> register(String key, IContainerFactory<T> factory)
+    private static <T extends AbstractContainerMenu> DeferredHolder<MenuType<?>, MenuType<T>> register(String key, ExtendedMenuSupplier<T> factory)
     {
         return REGISTER.register(key, () -> new MenuType<>(factory, FeatureFlags.DEFAULT_FLAGS));
     }

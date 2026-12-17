@@ -1,6 +1,5 @@
 package com.mrcrayfish.furniture.datagen;
 
-import com.mrcrayfish.furniture.Reference;
 import com.mrcrayfish.furniture.common.ModTags;
 import com.mrcrayfish.furniture.core.ModBlocks;
 import com.mrcrayfish.furniture.core.ModItems;
@@ -10,23 +9,53 @@ import net.minecraft.data.PackOutput;
 import net.minecraft.data.tags.TagsProvider;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.ItemTags;
+import net.minecraft.tags.TagKey;
 import net.minecraft.tags.TagBuilder;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
-import net.neoforged.neoforge.common.data.BlockTagCopyingItemTagProvider;
+import net.neoforged.neoforge.common.data.ItemTagsProvider;
 import net.neoforged.neoforge.registries.DeferredBlock;
 
+import java.util.LinkedHashMap;
+import java.util.Map;
 import java.util.concurrent.CompletableFuture;
 
 /**
  * @author Ocelot
  */
-public class ItemTagGen extends BlockTagCopyingItemTagProvider
+public class ItemTagGen extends ItemTagsProvider
 {
-    public ItemTagGen(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider, CompletableFuture<TagsProvider.TagLookup<Block>> tagLookup)
+    private final CompletableFuture<TagsProvider.TagLookup<Block>> blockTags;
+    private final Map<TagKey<Block>, TagKey<Item>> copies = new LinkedHashMap<>();
+
+    public ItemTagGen(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider, CompletableFuture<TagsProvider.TagLookup<Block>> blockTags)
     {
-        super(output, lookupProvider, tagLookup, Reference.MOD_ID);
+        super(output, lookupProvider);
+        this.blockTags = blockTags;
+    }
+
+    /**
+     * NeoForge 26.4 dropped the block tag copying item tag provider, so the copies are made here once the block
+     * tags are built.
+     */
+    @Override
+    protected CompletableFuture<HolderLookup.Provider> createContentsProvider()
+    {
+        this.copies.clear();
+        return super.createContentsProvider().thenCombine(this.blockTags, (registries, blockLookup) -> {
+            this.copies.forEach((blockTag, itemTag) -> {
+                TagBuilder source = blockLookup.apply(blockTag).orElseThrow(() -> new IllegalStateException("Missing block tag " + blockTag.location()));
+                TagBuilder target = this.getOrCreateRawBuilder(itemTag);
+                source.build().forEach(target::add);
+            });
+            return registries;
+        });
+    }
+
+    private void copy(TagKey<Block> blockTag, TagKey<Item> itemTag)
+    {
+        this.copies.put(blockTag, itemTag);
     }
 
     @Override
